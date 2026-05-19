@@ -1,0 +1,23 @@
+name: flutter_pilotkit_mcp
+description: MCP server for inspecting and controlling running Flutter apps through Flutter PilotKit.
+version: 1.0.6
+topics:
+  - flutter
+  - mcp
+  - ai
+  - flutter-pilotkit
+executables:
+  flutter_pilotkit_mcp: flutter_pilotkit_mcp
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  args: ^2.7.0
+  logging: ^1.3.0
+  mcp_dart: ^1.2.1
+  vm_service: ">=14.2.1 <15.0.0"
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.25.0

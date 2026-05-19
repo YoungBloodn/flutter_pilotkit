@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: dart pub get
+      - run: dart run tool/version.dart
+      - run: dart analyze --fatal-infos lib bin
+        working-directory: packages/flutter_pilotkit_mcp
+      - run: flutter analyze --fatal-infos lib
+        working-directory: packages/flutter_pilotkit_claw
+      - run: flutter test
+        working-directory: packages/flutter_pilotkit_claw
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci || npm install
+        working-directory: packages/flutter_pilotkit_cli
+      - run: npm run typecheck && npm test
+        working-directory: packages/flutter_pilotkit_cli
