@@ -1,6 +1,7 @@
 name: flutter_pilotkit_claw
 description: Modular Flutter runtime for AI-driven app inspection and interaction via Flutter PilotKit.
 version: 1.0.6
+repository: https://github.com/YoungBloodn/flutter_pilotkit
 topics:
   - flutter
   - mcp
